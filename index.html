@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيادة د. عبدالرحمن العماري</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0b6e72;--teal2:#0e8f94;--teal3:#e6f4f5;
+  --gold:#c8952a;--gold2:#f5e6c8;
+  --bg:#f2f6f7;--card:#fff;
+  --text:#1a2e30;--text2:#5a7275;--text3:#9ab0b2;
+  --green:#1a9e5c;--green-bg:#e6f7ef;
+  --red:#d93025;--red-bg:#fce8e6;
+  --orange:#e07000;--orange-bg:#fff3e0;
+  --border:#ddeaeb;
+  --shadow:0 2px 12px rgba(11,110,114,.10);
+  --shadow2:0 6px 28px rgba(11,110,114,.16);
+}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl}
+
+/* HEADER */
+.hdr{background:linear-gradient(120deg,#07484b 0%,var(--teal) 55%,var(--teal2) 100%);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.brand h1{font-size:17px;font-weight:700;line-height:1.3}
+.brand p{font-size:11px;opacity:.7;margin-top:1px}
+.hdr-stats{display:flex;gap:8px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.13);border-radius:10px;padding:7px 14px;text-align:center;min-width:70px}
+.hstat .n{font-size:20px;font-weight:700;line-height:1}
+.hstat .l{font-size:10px;opacity:.75;margin-top:2px}
+.hdr-link{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;transition:.2s;white-space:nowrap}
+.hdr-link:hover{background:rgba(255,255,255,.28)}
+
+/* TABS */
+.tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);padding:0 24px;gap:4px;position:sticky;top:68px;z-index:150;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tab{padding:14px 18px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.tab:hover:not(.active){color:var(--text);background:#f7fafa;border-radius:8px 8px 0 0}
+.tab-badge{background:var(--teal3);color:var(--teal);border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700}
+.tab.active .tab-badge{background:var(--teal);color:#fff}
+
+/* MAIN */
+.main{padding:20px 24px;max-width:1400px;margin:0 auto}
+
+/* SEARCH BAR */
+.search-bar{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap input{width:100%;padding:10px 44px 10px 14px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);background:#f7fafa;transition:.2s;outline:none}
+.search-wrap input:focus{border-color:var(--teal);background:#fff}
+.search-wrap .ico{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none}
+.filter-btns{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text2);transition:.2s}
+.fbtn:hover,.fbtn.active{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.fbtn.f-arrived{border-color:var(--green);color:var(--green)}
+.fbtn.f-arrived.active{background:var(--green-bg)}
+.fbtn.f-pending{border-color:var(--orange);color:var(--orange)}
+.fbtn.f-pending.active{background:var(--orange-bg)}
+
+/* PATIENT GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+
+/* PATIENT CARD */
+.pcard{background:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow);border:2px solid transparent;transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--border);border-radius:0 14px 14px 0}
+.pcard.arrived::before{background:var(--green)}
+.pcard.pending::before{background:var(--orange)}
+.pcard.cancelled::before{background:var(--red)}
+.pcard:hover{border-color:var(--teal);box-shadow:var(--shadow2);transform:translateY(-2px)}
+.pcard-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.pcard-name{font-size:15px;font-weight:700;color:var(--text);line-height:1.3;flex:1}
+.pcard-id{font-size:11px;color:var(--text3);background:#f2f6f7;padding:3px 8px;border-radius:6px;font-weight:600;margin-top:2px;flex-shrink:0}
+.pcard-phone{display:flex;align-items:center;gap:6px;color:var(--text2);font-size:13px;margin-bottom:8px}
+.pcard-phone a{color:var(--teal);text-decoration:none;font-weight:600}
+.pcard-phone a:hover{text-decoration:underline}
+.pcard-appt{background:var(--teal3);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--teal);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pcard-note{font-size:12px;color:var(--text2);background:#f7fafa;border-radius:8px;padding:6px 10px;margin-bottom:10px;line-height:1.5;border-right:3px solid var(--border)}
+.pcard-proc{display:inline-flex;align-items:center;gap:4px;background:var(--gold2);color:var(--gold);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;margin-bottom:8px}
+.pcard-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.btn{padding:7px 12px;border-radius:8px;border:none;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:5px}
+.btn-arrived{background:var(--green-bg);color:var(--green);flex:1}
+.btn-arrived:hover,.btn-arrived.active{background:var(--green);color:#fff}
+.btn-pending{background:var(--orange-bg);color:var(--orange);flex:1}
+.btn-pending:hover,.btn-pending.active{background:var(--orange);color:#fff}
+.btn-edit{background:#f2f6f7;color:var(--text2)}
+.btn-edit:hover{background:var(--border);color:var(--text)}
+.btn-wa{background:#e8f7ee;color:#25d366}
+.btn-wa:hover{background:#25d366;color:#fff}
+
+/* STATUS BADGE */
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.status-badge.arrived{background:var(--green-bg);color:var(--green)}
+.status-badge.pending{background:var(--orange-bg);color:var(--orange)}
+.status-badge.none{background:#f2f6f7;color:var(--text3)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.2s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:scale(.95);transition:.2s}
+.overlay.show .modal{transform:scale(1)}
+.modal-hdr{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}
+.modal-hdr h2{font-size:17px;font-weight:700}
+.modal-close{background:#f2f6f7;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:.2s}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:20px 24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);outline:none;transition:.2s;background:#f7fafa}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--teal);background:#fff}
+.form-group textarea{resize:vertical;min-height:80px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;position:sticky;bottom:0;background:#fff}
+.btn-primary{background:var(--teal);color:#fff;padding:11px 20px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:1;transition:.2s}
+.btn-primary:hover{background:var(--teal2)}
+.btn-secondary{background:#f2f6f7;color:var(--text);padding:11px 16px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.btn-secondary:hover{background:var(--border)}
+
+/* ADD PATIENT TAB */
+.add-form{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow);max-width:600px}
+.add-form h2{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--teal);display:flex;align-items:center;gap:8px}
+
+/* STATS TAB */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:14px;padding:20px;box-shadow:var(--shadow);text-align:center}
+.stat-card .n{font-size:36px;font-weight:700;color:var(--teal);line-height:1}
+.stat-card .l{font-size:13px;color:var(--text2);margin-top:6px;font-weight:500}
+
+/* EXPORT */
+.export-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.btn-export{background:var(--teal);color:#fff;padding:10px 20px;border-radius:10px;border:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px}
+.btn-export:hover{background:var(--teal2)}
+.results-count{font-size:13px;color:var(--text2);font-weight:600;margin-right:auto}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:60px 20px;color:var(--text2)}
+.empty .icon{font-size:48px;margin-bottom:12px;opacity:.4}
+.empty p{font-size:15px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a2e30;color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:999;transition:.3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hdr-inner{padding:10px 16px}
+  .main{padding:14px 16px}
+  .grid{grid-template-columns:1fr}
+  .tabs{padding:0 12px;overflow-x:auto}
+  .tab{padding:12px 10px;font-size:12px}
+  .hdr-stats{display:none}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f2f6f7}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* PULSE ANIM for arrived */
+@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(26,158,92,.3)}50%{box-shadow:0 0 0 6px rgba(26,158,92,0)}}
+.pcard.arrived{animation:none}
+.pcard.arrived:hover{border-color:var(--green)}
+
+/* LAB STATUS */
+.lab-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:8px}
+.lab-badge.ready{background:#e6f7ef;color:#1a9e5c;border:1.5px solid #1a9e5c}
+.lab-badge.not-ready{background:#fce8e6;color:#d93025;border:1.5px solid #d93025}
+.lab-badge.no-lab{background:#f2f6f7;color:#9ab0b2;border:1.5px dashed #b0bec0}
+.lab-toggle-wrap{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.btn-lab-ready{background:#e6f7ef;color:#1a9e5c;border:1.5px solid #1a9e5c}
+.btn-lab-ready:hover,.btn-lab-ready.active{background:#1a9e5c;color:#fff}
+.btn-lab-notready{background:#fce8e6;color:#d93025;border:1.5px solid #d93025}
+.btn-lab-notready:hover,.btn-lab-notready.active{background:#d93025;color:#fff}
+
+/* WA phone link style */
+.pcard-phone .wa-link{display:inline-flex;align-items:center;gap:5px;background:#e8f7ee;color:#128c4a;font-weight:700;padding:4px 10px;border-radius:8px;text-decoration:none;font-size:12px;transition:.18s}
+.pcard-phone .wa-link:hover{background:#25d366;color:#fff}
+
+/* Role switcher */
+.role-bar{background:#fff;border-bottom:2px solid var(--border);padding:8px 24px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text2);position:sticky;top:112px;z-index:140}
+.role-btn{padding:6px 14px;border-radius:8px;border:2px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--text2);transition:.2s}
+.role-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.role-label{font-size:12px;color:var(--text3)}
+
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#6effc0;display:inline-block;margin-left:6px}
+.sync-dot.syncing{background:#ffd580;animation:spin 1s linear infinite}
+.sync-dot.error{background:#ff6b6b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sync-label{font-size:11px;opacity:.8;display:flex;align-items:center;gap:4px}
+.loading-screen{position:fixed;inset:0;background:linear-gradient(135deg,#07484b,#0b6e72);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:#fff;gap:16px}
+.loading-screen h2{font-size:20px;font-weight:700}
+.loading-screen p{font-size:13px;opacity:.7}
+.spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div style="font-size:48px">🦷</div>
+  <h2>عيادة د. عبدالرحمن العماري</h2>
+  <div class="spinner"></div>
+  <p id="loadingMsg">جاري تحميل البيانات...</p>
+</div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="brand">
+      <div class="brand-icon">🦷</div>
+      <div>
+        <h1>عيادة د. عبدالرحمن العماري</h1>
+        <p>نظام إدارة المرضى والمواعيد</p>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <div class="hstat"><div class="n" id="hTotalStat">0</div><div class="l">إجمالي</div></div>
+      <div class="hstat"><div class="n" id="hArrivedStat" style="color:#6effc0">0</div><div class="l">وصل</div></div>
+      <div class="hstat"><div class="n" id="hPendingStat" style="color:#ffd580">0</div><div class="l">لم يصل</div></div>
+      <div class="hstat"><div class="n" id="hLabStat" style="color:#a8e6cf">0</div><div class="l">🔬 معمل</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="sync-label"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">متصل</span></span>
+      <a href="https://sejam.linktek.cloud/dentech/Login" target="_blank" class="hdr-link">🔗 Dentech</a>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('patients')" id="tab-patients">🗂 قائمة المرضى <span class="tab-badge" id="badge-patients">0</span></div>
+  <div class="tab" onclick="switchTab('add')" id="tab-add">➕ إضافة مريض</div>
+  <div class="tab" onclick="switchTab('stats')" id="tab-stats">📊 إحصائيات</div>
+</div>
+
+<!-- ROLE BAR -->
+<div class="role-bar">
+  <span class="role-label">الوضع الحالي:</span>
+  <button class="role-btn active" onclick="setRole('coordinator')" id="role-coordinator">👩‍💼 المنسقة</button>
+  <button class="role-btn" onclick="setRole('lab')" id="role-lab">🔬 المعمل</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- PATIENTS TAB -->
+  <div id="view-patients">
+    <div class="search-bar">
+      <div class="search-wrap" style="flex:2;min-width:200px">
+        <span class="ico">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث بالاسم، رقم الملف، أو الجوال..." oninput="renderPatients()">
+      </div>
+      <div class="filter-btns">
+        <button class="fbtn active" onclick="setFilter('all')" id="f-all">الكل</button>
+        <button class="fbtn f-arrived" onclick="setFilter('arrived')" id="f-arrived">✅ وصل</button>
+        <button class="fbtn f-pending" onclick="setFilter('pending')" id="f-pending">⏳ لم يصل</button>
+        <button class="fbtn" onclick="setFilter('appt')" id="f-appt">📅 عنده موعد</button>
+        <button class="fbtn" onclick="setFilter('has-lab')" id="f-has-lab" style="border-color:#0b6e72;color:#0b6e72">🔬 حالات المعمل</button>
+        <button class="fbtn" onclick="setFilter('lab-ready')" id="f-lab-ready" style="border-color:var(--green);color:var(--green)">✅ جاهزة</button>
+        <button class="fbtn" onclick="setFilter('lab-notready')" id="f-lab-notready" style="border-color:var(--orange);color:var(--orange)">⏳ غير جاهزة</button>
+      </div>
+      <button class="btn-export" onclick="exportCSV()">📥 تصدير Excel</button>
+    </div>
+    <div class="results-count" id="resultsCount" style="margin-bottom:12px;padding-right:4px"></div>
+    <div class="grid" id="patientsGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="icon">🔍</div><p>لا توجد نتائج مطابقة</p>
+    </div>
+  </div>
+
+  <!-- ADD TAB -->
+  <div id="view-add" style="display:none">
+    <div class="add-form">
+      <h2>➕ إضافة مريض جديد</h2>
+      <div class="form-group"><label>الاسم الكامل *</label><input type="text" id="add-name" placeholder="اسم المريض"></div>
+      <div class="form-group"><label>رقم الملف</label><input type="text" id="add-id" placeholder="رقم الملف في Dentech"></div>
+      <div class="form-group"><label>رقم الجوال</label><input type="text" id="add-phone" placeholder="05xxxxxxxx"></div>
+      <div class="form-group"><label>الموعد القادم</label><input type="text" id="add-appt" placeholder="مثال: 25/1"></div>
+      <div class="form-group"><label>الإجراء</label><input type="text" id="add-proc" placeholder="مثال: تركيب، فحص"></div>
+      <div class="form-group"><label>ملاحظات</label><textarea id="add-note" placeholder="أي ملاحظات..."></textarea></div>
+      <button class="btn-primary" onclick="addPatient()" style="max-width:200px">✅ حفظ المريض</button>
+    </div>
+  </div>
+
+  <!-- STATS TAB -->
+  <div id="view-stats" style="display:none">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="n" id="s-total">0</div><div class="l">إجمالي المرضى</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--green)" id="s-arrived">0</div><div class="l">وصلوا</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--orange)" id="s-pending">0</div><div class="l">لم يصلوا</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--teal)" id="s-appt">0</div><div class="l">لديهم موعد</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--teal)" id="s-lab-total">0</div><div class="l">🔬 حالات المعمل</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--green)" id="s-lab-ready">0</div><div class="l">✅ جاهزة</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--orange)" id="s-lab-notready">0</div><div class="l">⏳ بانتظار المعمل</div></div>
+      <div class="stat-card"><div class="n" style="color:var(--red)" id="s-nophone">0</div><div class="l">بدون جوال</div></div>
+    </div>
+    <div class="add-form" style="max-width:100%">
+      <h2 style="margin-bottom:16px">🔄 إعادة تعيين الحضور</h2>
+      <p style="color:var(--text2);font-size:13px;margin-bottom:16px">يحذف حالة الحضور لجميع المرضى — مناسب لبداية يوم جديد.</p>
+      <button class="btn-primary" style="background:var(--red);max-width:200px" onclick="resetAttendance()">🔄 إعادة تعيين</button>
+    </div>
+  </div>
+</div>
+
+<!-- COORDINATOR MODAL -->
+<div class="overlay" id="editOverlay" onclick="if(event.target===this)closeEditModal()">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="modalTitle">تعديل بيانات المريض</h2>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>الاسم الكامل</label><input type="text" id="m-name"></div>
+      <div class="form-group"><label>رقم الجوال</label><input type="text" id="m-phone"></div>
+      <div class="form-group"><label>الموعد القادم</label><input type="text" id="m-appt" placeholder="مثال: تم الحجز 25/1"></div>
+      <div class="form-group"><label>الإجراء</label><input type="text" id="m-proc" placeholder="تركيب، فحص، إلخ"></div>
+      <div class="form-group"><label>ملاحظات</label><textarea id="m-note"></textarea></div>
+      <div class="form-group">
+        <label>حالة الحضور</label>
+        <select id="m-status">
+          <option value="none">لم يُحدد</option>
+          <option value="arrived">✅ وصل</option>
+          <option value="pending">⏳ لم يصل بعد</option>
+          <option value="cancelled">❌ ألغى</option>
+        </select>
+      </div>
+      <div style="background:var(--teal3);border-radius:12px;padding:14px;border:2px solid #b2dde0">
+        <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:10px">🔬 حالة المعمل</div>
+        <div style="display:flex;gap:8px">
+          <button type="button" id="btn-has-lab-yes" onclick="setHasLab(true)"
+            style="flex:1;padding:9px;border-radius:9px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s">✅ عنده حالة في المعمل</button>
+          <button type="button" id="btn-has-lab-no" onclick="setHasLab(false)"
+            style="flex:1;padding:9px;border-radius:9px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s">❌ لا توجد حالة</button>
+        </div>
+        <div id="m-lab-desc-wrap" style="margin-top:10px;display:none">
+          <input type="text" id="m-lab-desc" placeholder="وصف الحالة: تاج، جسر، أطقم..."
+            style="width:100%;padding:9px 12px;border:2px solid var(--border);border-radius:9px;font-family:inherit;font-size:13px;outline:none;background:#fff">
+        </div>
+        <div id="m-lab-status-info" style="margin-top:8px;font-size:12px;font-weight:600;display:none;padding:6px 10px;border-radius:8px;background:#fff"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeEditModal()">إلغاء</button>
+      <button class="btn-primary" onclick="saveEdit()">💾 حفظ التغييرات</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAB MODAL -->
+<div class="overlay" id="labOverlay" onclick="if(event.target===this)closeLabModal()">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="labModalTitle">تحديث حالة المعمل</h2>
+      <button class="modal-close" onclick="closeLabModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="lab-patient-info" style="background:var(--teal3);border-radius:10px;padding:12px;margin-bottom:16px;font-size:14px;font-weight:600;color:var(--teal)"></div>
+      <div class="form-group">
+        <label>حالة المعمل</label>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button type="button" id="lbtn-ready" onclick="selectLabStatus('ready')"
+            style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer">✅ جاهزة</button>
+          <button type="button" id="lbtn-not-ready" onclick="selectLabStatus('not-ready')"
+            style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer">⏳ غير جاهزة</button>
+        </div>
+      </div>
+      <div class="form-group" id="lab-date-wrap" style="display:none">
+        <label>تاريخ الجاهزية</label>
+        <input type="date" id="lab-ready-date" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;outline:none">
+      </div>
+      <div class="form-group">
+        <label>ملاحظة من المعمل</label>
+        <textarea id="lab-note" placeholder="أي تفاصيل..." style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:9px;font-family:inherit;font-size:13px;outline:none;resize:vertical;min-height:70px"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeLabModal()">إلغاء</button>
+      <button class="btn-primary" onclick="saveLabStatus()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzN-lOhJrFXhi0JTZZvVv2ERuiqnvV22wEgjpxmg-822gi9_z-FCLsWrWmnmEXUOX8/exec";
+const BASE_PATIENTS = [{"patient_id":"9826","phone":"0557500558","name":"عبدالاله سند السند","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"13538","phone":"0500099920","name":"ناصر عبدالرحمن  الناصر ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"17273","phone":"0505457560","name":"منيرة  فهد  الحجيلان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"17769","phone":"0562152310","name":"ليلى سفير السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18009","phone":"0555108923","name":"نمشه  شافي الدوسري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18031","phone":"0505545422","name":"عبدالرحمن فهد الباهلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18707","phone":"0533594284","name":"صيته فهد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18971","phone":"0558988989","name":"عبدالعزيز  مروان با مانع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"19481","phone":"0539255562","name":"نورة عبدالعزيز القاسم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22174","phone":"0536230778","name":"افنان احمد الشايع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22297","phone":"0552770662","name":"نورة  محمد  الدوسري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"23702","phone":"0505424753","name":"عادل محمد الربيع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"23807","phone":"0550614974","name":"اثير  نواف البدراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"23854","phone":"0557076659","name":"صالح  منصور  العمري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"23946","phone":"0563742186","name":"بندر  سعيد العنزي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24049","phone":"0563877443","name":"هند عبدالله المدرع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24051","phone":"0569633343","name":"بندر   حمد  الجاسر ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24063","phone":"0501009933","name":"عبدالعزيز  عبدالله البعداللطيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24439","phone":"0543508666","name":"راشد احمد الرومي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24543","phone":"0547772827","name":"البندري فهد جرجير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24776","phone":"0555217027","name":"عبدالعزيز محمد الخميس","note":"","next_appointment":"","procedure":"","lab":"Diamond Zerecon","extra":""},{"patient_id":"24798","phone":"0599336423","name":"ابراهيم  محمد  صالحه ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24799","phone":"0538638876","name":"خالد ابراهيم حسين","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24917","phone":"0543341000","name":"احمد  محمد  الباتلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24936","phone":"0554144064","name":"سلطان ابراهيم  السعيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24937","phone":"0501747338","name":"افراح  يوسف السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25209","phone":"0568269391","name":"عايض احمد السنبقي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28892","phone":"0599951717","name":"عبدالاله مسعد الشمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30110","phone":"0505224189","name":"بدريه  عبدالعزيز ال مبارك","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30911","phone":"0566445585","name":"عبدالله  عبدالعزيز  القديري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31207","phone":"0562246447","name":"نوره   خالد الصيخان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32852","phone":"0550859378","name":"عبدالعزيز عايض العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34073","phone":"0563311067","name":"ناصر يوسف مرغلاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34250","phone":"0509134883","name":"منيرة  محمد السهلي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34596","phone":"0503186172","name":"منيرة  حمد الشعيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34708","phone":"0502902111","name":"حمد ظافر  الهاجري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34709","phone":"0533247000","name":"رهف خالد القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34793","phone":"0508836361","name":"saja  ahmed  alznaidi","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34859","phone":"0593346880","name":"مليحه  منيزل  الشمري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35235","phone":"0544595444","name":"علي عبدالله  البواردي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35285","phone":"0569994578","name":"نوره فهد الدوخي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35352","phone":"0502600260","name":"سمر  ناصر القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36033","phone":"0540424000","name":"عبدالعزيز احمد المالكي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36051","phone":"0553806888","name":"غاده  محمد الثبيت","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36064","phone":"0506442943","name":"هدى  صالح الشدوخي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36124","phone":"0504423399","name":"مرام حمدان المطيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36145","phone":"0534177066","name":"فيصل  مبارك  الشرقان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36172","phone":"0508222030","name":"اسماء عبدالله الهاجري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36384","phone":"0595819966","name":"منبره  عبدالعزيز المشعل ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36401","phone":"0566665545","name":"شاكر فهد العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36485","phone":"0550643444","name":"عبدالله زابن العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36511","phone":"0504744204","name":"نايف غرمان العمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36696","phone":"0503334350","name":"العنود  ابراهيم  السبيت ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36944","phone":"0595655275","name":"رحاب  علي  النمري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37174","phone":"0569994578","name":"فارس  عبدالحميد  الشعيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37293","phone":"0554455131","name":"دلال  محمد  الماجد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37566","phone":"0503334043","name":"بشرى  عبدالله السواجي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38019","phone":"0564889866","name":"عبدالرجمن عبدالله بن ظهير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38036","phone":"0590455506","name":"عبير  احمد  الشبرمي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38142","phone":"0549976541","name":"عهود عبدالمحسن السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38433","phone":"0500377236","name":"لميس منصور  النجاشي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38437","phone":"0505470729","name":"الجوهره عبدالله الشبانه","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38492","phone":"0554041401","name":"ابراهيم  سفر ال برقان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39120","phone":"0530449994","name":"عبدالله  سعيد الحميداني","note":"يحتاج موعد تركيب نص ساعة/ ارسلت له واتس ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"5109","phone":"0599790989","name":"رشا  صالح العمري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"19929","phone":"0552119446","name":"امامه عبدالعزيز ال مجلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25500","phone":"50512737","name":"عبدالله محمد الاسمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25694","phone":"0557701281","name":"محمد خالد القويعي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25772","phone":"0566010123","name":"نهار  سعود الزهيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25980","phone":"0563611985","name":"سارة  غزاي  العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26221","phone":"0538999885","name":"شهد سعد الفاضل ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26244","phone":"0564022244","name":"سالم  حقيب العجمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26388","phone":"0540219121","name":"خلود  محمد الشمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26453","phone":"0539078783","name":"ابراهيم  علي الحسين","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26625","phone":"0569021668","name":"هيفاء محمد  الزويد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26989","phone":"0500247979","name":"محمد ظافر الملفي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27002","phone":"0505264708","name":"حنان عبدالله الشملان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27364","phone":"0504486866","name":"عبدالعزيز عبدالرحمن العبيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27719","phone":"0504110872","name":"شذى  عمر الريس","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27770","phone":"0532116676","name":"موس حسن العمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27822","phone":"581322310","name":"نواف  عبدالله الخليفي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27964","phone":"0550300550","name":"يارا  محمود الخطيب ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27994","phone":"0555063081","name":"غفران حميد المزروع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28011","phone":"0503818272","name":"احمد ابراهيم الضبيبان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28096","phone":"0551509051","name":"نايف  عوض الله الحربي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28126","phone":"0505556709","name":"عبدالحكيم  يوسف العريني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28289","phone":"0505264708","name":"الجوهرة  عبدالعزيز المعجل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28358","phone":"0507820778","name":"نادية علي الصفحي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28467","phone":"0505404681","name":"نوال ابراهيم بن غدير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28647","phone":"0503288997","name":"حصه  علي  الرصيص ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28676","phone":"0550558713","name":"موضي  عبدالله  التركي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28718","phone":"0545787456","name":"محمد  عبدالله  القحطاني ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28805","phone":"0555995538","name":"محمد  احمد السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28978","phone":"0544322277","name":"علياء  عبدالله  القريني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"28982","phone":"0594004770","name":"saleh  adel  alshotairy","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29122","phone":"0569061666","name":"هذال فهد المطيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29131","phone":"0505288285","name":"abdullah  ali  altaweel","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29133","phone":"0503113010","name":"mohammed  farhan  alshareef","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29169","phone":"0565491121","name":"عبدالله  عبدالعزيز  الحميد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29177","phone":"0556906020","name":"عبدالمحسن  منيف  المشرافي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29185","phone":"0500008119","name":"يزيد   بندر  العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29348","phone":"0500555594","name":"حمد خالد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29349","phone":"0556655665","name":"فهد  عبدالرحمن البليهد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29446","phone":"0504258328","name":"سلطانة عبدالمحسن  المسند","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30104","phone":"0555229091","name":"اسامه  عبدالله العبيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30148","phone":"0554484004","name":"عبدالعزيز  عبدالله  الناصر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30151","phone":"0555128855","name":"عبدالعزيز   سعد اليوسف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30161","phone":"0505279795","name":"ابتسام محمد الوهيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30395","phone":"0541334120","name":"منى  ناصر  الذروي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30464","phone":"0563649078","name":"فهد  عبدالله  الذياب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30498","phone":"0562933757","name":"abdullah   abdulaziz  alhadyan","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30586","phone":"0505222279","name":"ريناد الغفيلي  احمد الغفيلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30703","phone":"0555493631","name":"لارا  فهد المسير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30804","phone":"0555520434","name":"حاتم  بندر  القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30922","phone":"0503232011","name":"عبدالرحمن  محمد ال دوعكن","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30932","phone":"0504295881","name":"سرااء  علي الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"30937","phone":"0590961035","name":"احمد  ابوالعز  ابوالعز","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31017","phone":"0506465722","name":"امل  احمد الفلاح","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31096","phone":"0546878378","name":"محمد  حمد الماجد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31368","phone":"0507782288","name":"سليمان عبد الله  الحجي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31510","phone":"0594191716","name":"محمد ابراهيم المبارك ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31514","phone":"0567007062","name":"انيسه  محسن  طويل ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31614","phone":"0533464746","name":"عبدالرحمن بدر  حميد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31628","phone":"0501755587","name":"نوال محمد المزروعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31674","phone":"0564747901","name":"انس عبدالله  الحماد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31735","phone":"0555246634","name":"عثمان  احمد الصبيح","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31742","phone":"0566999134","name":"نوره  عبدالعزيز السلوم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31803","phone":"0554464488","name":"الهنوف محمد ابو نيان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31848","phone":"0504601647","name":"ديم مشعل المطيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31876","phone":"0505125432","name":"منيرة  محمد الجماز ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31882","phone":"0506200111","name":"نواف   فهد المهيدب ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31885","phone":"0548881855","name":"خالد سعد الشمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"31979","phone":"0505940054","name":"منير  حسن المعلم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32054","phone":"0509094682","name":"سعود  محمد المنقاش","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32056","phone":"0505191516","name":"عبدالرحمن ابراهيم  المانع ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32079","phone":"0506462122","name":"معاذ سليمان  المنصور ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32134","phone":"0533858858","name":"عبدالرحمن  محمد المقرن","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32142","phone":"0554871567","name":"نوال  حمود الصعيدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32176","phone":"0567233449","name":"جارالله   عبدالرحمن الفراج","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32226","phone":"0559306001","name":"ريناد  عبدالرحمن العمار","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32249","phone":"0590071524","name":"فاطمة  عبدالرحمن الدوسري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32268","phone":"0537687743","name":"سعود  محمد المحمودي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32274","phone":"0544215159","name":"سحر ناجي ال حويل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32284","phone":"0555403032","name":"رياض عبدالرحمن الدريس","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32371","phone":"0540854290","name":"تهاني  بجاد  الدعجاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32404","phone":"0555093223","name":"هند  صالح  الدخيل ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32406","phone":"0555066880","name":"مها مزروع المزروع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32442","phone":"0555859949","name":"محمد  عبدالعزيز  البنعلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32512","phone":"0506255869","name":"ابراهيم  عبدالله ال داود","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32673","phone":"0505429561","name":"عبدالمحسن  محمد  ال الشيخ ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32676","phone":"0500163916","name":"خالد  عبدالله  السماري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33982","phone":"0594151289","name":"ريم ظافر الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33953","phone":"0562634111","name":"عمر  فرحان الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33949","phone":"0580800595","name":"ريم عبدالله  الطلحي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33820","phone":"0533896188","name":"مشاعل  محمد  الغفيلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33816","phone":"0558828552","name":"عمر  عبدالله الماجد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33767","phone":"0541050611","name":"شريفة باسم المسعري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33721","phone":"0504119139","name":"عيناء  ابراهيم  الشريدي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33583","phone":"0531229972","name":"نوال سعود الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33555","phone":"0552447744","name":"محمد عبدالعزيز الماجد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33506","phone":"0555444942","name":"ساره احمد الحميدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33504","phone":"5554400000","name":"ساره فهد الراشد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33500","phone":"0503472703","name":"محمد  ابراهيم عيدان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33484","phone":"0534168065","name":"خيريه عوض القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33483","phone":"0558229700","name":"لطيفة  احمد  الشقاوي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33474","phone":"0504323759","name":"رغد عبدالكريم ال الصعدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33446","phone":"0556456444","name":"ناصر  محمد  المناع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33431","phone":"0541787468","name":"فاتن  سعد العقيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33430","phone":"0504119139","name":"عبدالاله  ابراهيم  الشريدي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33418","phone":"0504274720","name":"مشاعل فهد الحزيمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33090","phone":"0505509610","name":"رغد هاني السندي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33089","phone":"0530346660","name":"حمد  محمد  الدريهم ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33028","phone":"0530500080","name":"فيصل خالد   بن ربيق ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32901","phone":"0544887799","name":"ريان محمد براشي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32853","phone":"0550555308","name":"علي   جابر الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32837","phone":"","name":"عبدالعزيز  علي الهزازي ","note":"عنده موعد بتاريخ 15/1","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"32691","phone":"0554433651","name":"محمد صالح  الحيدان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32688","phone":"0546118268","name":"ماجد  عبدالله  المالكي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32683","phone":"0548222187","name":"العنود  مساعد  باحاذق ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32679","phone":"0555980848","name":"وفاء محمد  العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36747","phone":"0505110154","name":"رفعه  محماس ال رشيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36738","phone":"0500632233","name":"عبدالعزيز  فؤاد  الغانمي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36565","phone":"55414560","name":"تركي عبدالله الحسين","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36559","phone":"0538337070","name":"ميعاد علي الهزاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36558","phone":"0591717998","name":"ميسون فهد ال خليل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36529","phone":"0501664438","name":"رهف صالح الشلهوب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36509","phone":"0555834406","name":"منصور  صالح  الوعله","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36502","phone":"0501112252","name":"سلطان  عبدالعزيز  الثنيان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36426","phone":"0503195291","name":"عهود  محمد  العاصمي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36425","phone":"0596487422","name":"سعيد  مريع الشهراني ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36146","phone":"0561116262","name":"بسام  فايز حفني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36128","phone":"0530407800","name":"نرمين فهد  الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36113","phone":"0500004689","name":"عمر  سلطان  الجريس ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36108","phone":"0535246337","name":"maha muteb  alhathal","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36052","phone":"0559979088","name":"مها محمد الشمسان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36023","phone":"0564220666","name":"نوره  حمد  الخويطر ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36005","phone":"0504340911","name":"ريم ابراهيم السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35982","phone":"0506199896","name":"فهد  مترك الخرصان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34966","phone":"0500163277","name":"سارة  عبدالله  العمار ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34963","phone":"0554447500","name":"هنا عبدالله باسلال","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34928","phone":"0538166939","name":"لمى  فهد الراشد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34927","phone":"0504529893","name":"تركي فايز الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34926","phone":"0561796487","name":"ريانه احمد السبيق ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34796","phone":"0503841215","name":"faisal  hamad  almadhi","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34780","phone":"0505479600","name":"نزار سليمان العايد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34751","phone":"0554252921","name":"سعود تركي العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34673","phone":"0535353150","name":"عبير  مسند  المطيري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34609","phone":"0554669887","name":"ساره عبدالله الحزيمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34576","phone":"0592848740","name":"محمد  اسامة  سلامة الله ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34392","phone":"0547223328","name":"ريم سليمان  الشمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34370","phone":"0552020288","name":"محمد فواد الغانمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34359","phone":"0555183688","name":"عادل  محمد العمر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34346","phone":"0502998982","name":"عبدالمجيد  ملحم  المفيز ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34102","phone":"0565713870","name":"مازن  حسني صادق  خان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"34089","phone":"0505468801","name":"هدى عبدالعزيز الخالدي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33986","phone":"0590606623","name":"عبدالسلام مبارك السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38288","phone":"0541655546","name":"ساره  عبدالله الفالح","note":"موعد اخذ القياسات لتلبيسات الزرعة ","next_appointment":"تم الحجز 30/3/2026 ","procedure":"","lab":"","extra":""},{"patient_id":"38227","phone":"0541062262","name":"سلطان  ناصر الفراج","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38146","phone":"0505744555","name":"عهود راشد الحديثي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38123","phone":"0531212326","name":"سعد  فهد الضويحي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38096","phone":"0558259697","name":"وفاء علي الزهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38041","phone":"0505217493","name":"حسين  عبدالله  باصليب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38026","phone":"0500355000","name":"عبدالوهاب  سليمان  المشيقح","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37990","phone":"0583333682","name":"ابراهيم احمد عسيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37945","phone":"0504204021","name":"عبدالعزيز  ابراهيم  عزاز","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37903","phone":"0540676719","name":"دخيل فلاج  الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37877","phone":"0535466948","name":"هاجر ناصر البقمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37849","phone":"0504679887","name":"ندى  عبدالله الامير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37739","phone":"0558741540","name":"ناصر صالح الصالح","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37728","phone":"0558008582","name":"رياء مي براجيس","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37726","phone":"0540692236","name":"منيره سعيد الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37711","phone":"0505448273","name":"حمد عبدالله السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37709","phone":"0552466224","name":"مي عبدالله الدخيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37640","phone":"0548880274","name":"فايز مطلق  البشري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37592","phone":"0500122313","name":"فارس سند السند","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37579","phone":"0505209032","name":"خالد  عبدالله الضعيان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37483","phone":"0506254393","name":"مشاعل  سحمان السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37283","phone":"0547616108","name":"محمد  عبدالله  الباتل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37235","phone":"0554288513","name":"رحاب  محمد  العواد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37181","phone":"0599901010","name":"زهره  عبدالوهاب دعيجم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37177","phone":"0500319335","name":"امل عبدالله  الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37134","phone":"0504249609","name":"عبدالله  محمد القعيضب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37061","phone":"0555123020","name":"فيصل  ماجد المعتق","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36955","phone":"0599276110","name":"سميه  ايسر بخرجي غوني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36920","phone":"0595955695","name":"محسن  صالح الغامدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36907","phone":"0503202076","name":"عبدالرحمن صالح المهيوبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36892","phone":"0537410514","name":"اسماء  يحيى  الشنقيطي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36837","phone":"0555108004","name":"ابرار عبدالعزيز القريني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36823","phone":"0550209777","name":"بشاير  سعود المقبل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36796","phone":"0559034442","name":"ابراهيم عبدالعزيز التويجري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36779","phone":"0533360553","name":"خلود  عبدالله  البدراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36765","phone":"0590440499","name":"علي عبدالهادي القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36752","phone":"0506464272","name":"وسمية  حمد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38541","phone":"0500781535","name":"نوف مشعان  الهذال","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38614","phone":"0553494949","name":"محمد عبدالرحمن  السنيدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38677","phone":"0554333493","name":"احمد عبدالله اليوسف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38787","phone":"0556888590","name":"خالد ابراهيم الروعوجي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38789","phone":"0596374970","name":"عبدالعزيز محمد المهيزع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38798","phone":"0535267296","name":"حصة ابراهيم ال ثنيان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38834","phone":"0551127575","name":"منار  عبدالله  العمراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39008","phone":"0504550005","name":"فهد محمد الحميزي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39070","phone":"0560955509","name":"احمد فهد اليوسف","note":"يحتاج موعد بعد ما يخلص البوتكس من د بيان و د والعصب من د الزوير ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39087","phone":"0554447097","name":"نوره علي المهنا","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39099","phone":"0568867043","name":"عبدالرحمن محمد الرميح","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39191","phone":"0566885581","name":"عقاب  مهلي الحيسوني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39199","phone":"0566556734","name":"وداد حسن شافعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39354","phone":"0555076699","name":"فردان  محمد ال فردان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39526","phone":"0505112996","name":"فهد محمد الماجد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39543","phone":"0555552799","name":"مشاعل ابراهيم الغدير","note":"تمسليم اسكيس ريتينر/ بتتواصل هي ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39574","phone":"0599666635","name":"خالد سامي العامودي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39618","phone":"","name":"عزام سلمان العقيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39714","phone":"0556111833","name":"عبدالرحمن محمد القاسم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39794","phone":"0554998085","name":"عبدالله سليمان  ال جبير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39828","phone":"0508077778","name":"هيا  عبدالله منيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39932","phone":"0500340173","name":"اميرة  عبدالله  التركي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39999","phone":"0532834092","name":"شهد  حامد  الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40022","phone":"0582999919","name":"عبدالله  عادل  ابالخيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40133","phone":"0500790015","name":"محمد علي القرني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40151","phone":"0506555584","name":"سعد سليمان السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40203","phone":"0504492756","name":"ايمان  عبدالكريم الدباس","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40204","phone":"0598837855","name":"تركي  تميم الدوسري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40324","phone":"0508899330","name":"ماجد عوض اليزيدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40359","phone":"0541173517","name":"حنان  ناصر  الصرامي","note":"تم الحجز بتاريخ 19/1/ نص ساعة","next_appointment":"تم الحجز بتاريخ 19/1/ ","procedure":"تركيب","lab":"Fancy","extra":"Arrived"},{"patient_id":"40384","phone":"0565817585","name":"غانم شنين العنزي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40385","phone":"0565817585","name":"شاهه  عبدالله السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40420","phone":"0552667901","name":"اميره عبيد المطيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40448","phone":"0503247036","name":"محمد عبدالله  النشوان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40456","phone":"0555182014","name":"الجوري  عبدالوهاب اباحسين","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40467","phone":"0505678197","name":"احمد ابراهيم الزهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40548","phone":"0559974443","name":"هنا ابراهيم  المجحد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40587","phone":"0555023530","name":"الجازي فهد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40645","phone":"0556555657","name":"بدر محمد النقير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40657","phone":"0507101500","name":"أسماء  محمد  العبيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40709","phone":"0505164988","name":"امل  ابراهيم  الجابر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40742","phone":"0543388859","name":"سعود ثامر العنزي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40765","phone":"0505112323","name":"فهد صالح الناصر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40769","phone":"0537831092","name":"لميس  سعد  العصيمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40783","phone":"0563306966","name":"سارة  سعيد الاسمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40805","phone":"0562022299","name":"زياد  سليمان  الماجد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40915","phone":"0508338800","name":"عبدالسلام  سعد الشبرمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41164","phone":"0505129839","name":"الجوهره محمد المسلم","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41175","phone":"0534366260","name":"صالح سليمان الصقعبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41176","phone":"0559416839","name":"مهند  محمد السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41279","phone":"0554107147","name":"رائد  ناصر الحيدري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41357","phone":"0554905955","name":"ابراهيم ناصر البصري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41366","phone":"0504239630","name":"عبدالعزيز سلطان العيدان","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26288","phone":"0505883888","name":"فارس  فهد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26521","phone":"0503153257","name":"نورة  سالم  الهلباني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26610","phone":"0508558954","name":"فاطمة  احمد عطيفي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26806","phone":"0504417798","name":"حنان  محمد المطيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26883","phone":"0575101598","name":"عمر عبدالله العبداللطيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27071","phone":"0542062266","name":"سارة  خلوفه  الاحمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27079","phone":"0546977770","name":"ريما  عبدالله الشثري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27081","phone":"0556610209","name":"امنه  يحيى  الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27250","phone":"0548888725","name":"محمد  خالد الخليفه","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27251","phone":"0566744668","name":"عبدالرحمن مبروك البوري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27553","phone":"0553806160","name":"حور  علي الغامدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27554","phone":"0557364102","name":"غدير علي الحميدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27556","phone":"0505423907","name":"خالد  عبدالله  المرزوقي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27557","phone":"0544447889","name":"عبدالعزيز  محمد القرني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"27559","phone":"0568366366","name":"عبدالرحمن  محمد الدهام","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29171","phone":"0509999517","name":"احمد  عبدالرحمن العمار","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24281","phone":"0555526808","name":"بدور  حمد المفرج","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24443","phone":"0545156451","name":"مشاري نايف القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24449","phone":"0544878633","name":"احلام  حسن الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24531","phone":"0500212125","name":"خالد  مساعد الرشيد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24680","phone":"0567944226","name":"فاتن عبدالرحمن الزنيدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24681","phone":"0560820000","name":"بدر فوزان الفهد","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24780","phone":"0556669647","name":"فهد   خالد الحبيب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24785","phone":"0505448904","name":"مها  محمد  الرواف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24789","phone":"0503737878","name":"راكان  مجحود  الزهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"24791","phone":"0550211101","name":"احمد  فهد  الدوسري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25003","phone":"0581777738","name":"امنة  احمد الغامدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25004","phone":"0506506561","name":"اميرة  عبدالرحمن الغدير","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25005","phone":"0541372754","name":"ريم  فوزي مغربل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25007","phone":"0508055868","name":"العنود مساعد المكاوني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25011","phone":"0553371448","name":"ربدي  صالح الربدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25012","phone":"0563095471","name":"فيصل  زياد الشمري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25283","phone":"0500712957","name":"رنا ناصر القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25284","phone":"0507624000","name":"جورج الياس النجار","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25288","phone":"0535573335","name":"ديما صالح العمران","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25294","phone":"0555476673","name":"عبدالله  مطلق الدغيلبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25355","phone":"0544343892","name":"اماني  عامر الغامدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25364","phone":"0552277668","name":"رنا  مساعد العصيمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25565","phone":"0536005682","name":"هياء عبدالعزيز عتيق","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25566","phone":"0546655239","name":"صالح علي الشهري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25646","phone":"0502222001","name":"عبدالرحمن  خالد  بن رشيد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25655","phone":"0556667421","name":"غيداء  جمال يوسف ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25661","phone":"0559542030","name":"سارة  ماجد  البريثن ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25813","phone":"0554778177","name":"سارة  منصور  المطرفي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"25815","phone":"0506697015","name":"يزيد  هادي جحفلي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26045","phone":"0502791927","name":"مها فهد السناني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26049","phone":"0505264708","name":"عبدالعزيز  سعود المعجل ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26052","phone":"0559892211","name":"ريان  غيثان العمري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26056","phone":"0565620772","name":"روان  عطيه الثقفي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26286","phone":"0555558830","name":"عبدالعزيز  فهد بن مقيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"23706","phone":"0554449594","name":"عبدالرحمن  احمد  الضبيب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22988","phone":"0541119093","name":"فهد علي العنزي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22401","phone":"0555401719","name":"الغلاء ظافر الشهري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22305","phone":"0555258888","name":"فهد  عبدالرحمن  السماري ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22303","phone":"0556488836","name":"سمر نزار  الشماسي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22290","phone":"0546060250","name":"حنان  دبشي  العنزي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22279","phone":"0558534333","name":"منيره عبدالله  الحضيف ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"22170","phone":"0557640727","name":"ريما  ناصر الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"21647","phone":"0557058827","name":"امنه  احمد  الكريري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"20681","phone":"0537288660","name":"امل سعد الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"19729","phone":"0540004718","name":"سارة مستور الثبيتي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18709","phone":"0534664545","name":"هدى  سعد السعد ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18555","phone":"0545130130","name":"حجاب  سمير الحربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18553","phone":"0598647310","name":"اماني  عبدالباقي السلمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"18236","phone":"0505212947","name":"سليمان  ناصر الهويسين","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"17768","phone":"0504273662","name":"احمد مسعد الحربي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"16975","phone":"0507015066","name":"عبدالله  سليمان الجميل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"16965","phone":"0549804538","name":"محمد  علي العليوي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41670","phone":"0533337721","name":"نوره عبدالله السماري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39475","phone":"0505401773","name":"عبدالله  عبدالرحمن  العمودي ","note":"نص ساعة ","next_appointment":"تم الحجز بتاريخ 13/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"1978","phone":"0504439234","name":"ياسر ابراهيم الحسين","note":"","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41774","phone":"0561067876","name":"احمد  فراج الصاعدي","note":"بيجي بكرة يستلم الساعة 5:00م ","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41773","phone":"0504598390","name":"ميساء فراج الصاعدي","note":"عندها بتاريخ 5/1","next_appointment":"تم الحجز بتاريخ 5/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41486","phone":"0544240550","name":"ايمان  عبدالرحمن عريشي","note":"","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41257","phone":"0555956222","name":"لولوه  محمد المعيجل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39792","phone":"0538818877","name":"نورة صالح الناصر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40931","phone":"0555866757","name":"عهود  ابراهيم الصهيل","note":"كملت مع د معالي ","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41798","phone":"0540050911","name":"صالح سليمان الصيعري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41704","phone":"0597179992","name":"ياسر  محمد القاسم ","note":"استلام فقط ","next_appointment":"تم الحجز بتاريخ 13/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41544","phone":"0594287242","name":"خالد محمد الحمدي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38526","phone":"0555450655","name":"عبدالرحمن محمد الزيد","note":"","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"27944","phone":"0597440441","name":"البندري سليمان النفيسه","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38505","phone":"0555774494","name":"بندر  صالح  الهويريني ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41074","phone":"0504277482","name":"روان محمد السبيعي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40490","phone":"0504458507","name":"سعود مساعد الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41082","phone":"0501144880","name":"عبدالله محمد الاسود","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29345","phone":"0560364441","name":"امل  محمد  الشنقيطي ","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41457","phone":"0562788239","name":"ندى عطالله العمراني","note":"تحتاج موعد تركيب نص ساعة بعد ما تخلص العصب مع الهندي ","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"38681","phone":"0551412333","name":"احمد علي الغامدي","note":"تم الحجز بتاريخ 21/1","next_appointment":"تم الحجز بتاريخ 21/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41439","phone":"0550898973","name":"نوف راشد بن عبدالوهاب","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"29499","phone":"0500676965","name":"بدر عبدالمحسن الدوسري","note":"موعد اخذ القياسات لتلبيسة الزرعة ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41449","phone":"0505261989","name":"خلود عبدالعزيز القحطاني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33776","phone":"0541379889","name":"يوسف  صالح  التميمي","note":"","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"41899","phone":"0504208919","name":"بندر عبدالعزيز العباد ","note":"عنده موعد بتاريخ 1/5","next_appointment":"تم الحجز بتاريخ 5/1","procedure":"","lab":"Fancy","extra":""},{"patient_id":"41533","phone":"0555331065","name":"عبدالرحمن ابراهيم العبودي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37536","phone":"0580505858","name":"ندى محمد القرني","note":"عندها موعد بتاريخ 6/1","next_appointment":"تم الحجز بتاريخ 6/1","procedure":"","lab":"Fancy","extra":""},{"patient_id":"42161","phone":"0558377688","name":"مشاري محمد بن غملاس","note":"عنده موعد بتاريخ 5/1","next_appointment":"تم الحجز بتاريخ 5/1","procedure":"","lab":"Fancy","extra":""},{"patient_id":"41986","phone":"0555118873","name":"بسام حمد الرميح","note":"عنده موعد بتاريخ 6/1","next_appointment":"تم الحجز بتاريخ 6/1","procedure":"","lab":"Fancy","extra":""},{"patient_id":"42061","phone":"0538100106","name":"سهام شيبوب شيبوب","note":"عنده موعد بتاريخ 5/1","next_appointment":"تم الحجز بتاريخ 5/1","procedure":"","lab":"Fancy","extra":""},{"patient_id":"40382","phone":"0554499222","name":"سعد عبدالرحمن  السماري","note":"ما يرد ","next_appointment":"يحتاج موعد ","procedure":"","lab":"Fancy","extra":""},{"patient_id":"42104","phone":"0546364233","name":"محمد سعد القحطاني","note":"عنده موعد بتاريخ 5/1","next_appointment":"تم الحجز بتاريخ 5/1","procedure":"","lab":"","extra":""},{"patient_id":"41847","phone":"0531116116","name":"عبدالله  سعود السماري","note":"نص ساعة","next_appointment":"تم الحجز بتاريخ 20/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"37710","phone":"0565111198","name":"عطالله  حسن العمري","note":"عنده موعد يوم السبت ","next_appointment":"تم الحجز بتاريخ 10/1","procedure":"","lab":"","extra":""},{"patient_id":"19177","phone":"0559333727","name":"انس ناصر اليحياء","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41848","phone":"0552225686","name":"وليد سليمان التويجري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"11069","phone":"0503022272","name":"الجوهره عبدالله الطويرش","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35303","phone":"0567839012","name":"شذى بلال الهيجاء","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41868","phone":"0551228855","name":"محمد عبدالله العجاجي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41930","phone":"0565983323","name":"عبير سعود السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41415","phone":"0555209413","name":"وليد خالد السيف","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41821","phone":"0554040255","name":"عبدالرؤوف عبدالله ال سماعيل","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41979","phone":"0505164988","name":"فواز سعود الموسى","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"38447","phone":"0535556321","name":"افنان محمد الغريري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41110","phone":"0553638187","name":"مشاري طلال الخالدي","note":"","next_appointment":"","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"42015","phone":"0542060444","name":"منال سعود العتيبي","note":"عندها وعد بتاريخ 17/1","next_appointment":"تم الحجز بتاريخ 17/1","procedure":"تركيب","lab":"Fancy","extra":"Arrived"},{"patient_id":"36731","phone":"0557444304","name":"لمياء سيف العتيبي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40979","phone":"0544111537","name":"فايزه هديب الشهراني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"36820","phone":"0504955771","name":"نوره عبدالرحمن العمرو","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"35934","phone":"0506831402","name":"عماد مبارك باثلاث","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40450","phone":"0530540615","name":"غادة عبدالله الجاسر","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41656","phone":"0531663689","name":"عهد احمد الشايع","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39814","phone":"0597044589","name":"صالحه علي خضيري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42237","phone":"0580000299","name":"فاطمه جابر المحمود","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41561","phone":"0552213911","name":"احمد ابراهيم التركي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42254","phone":"0567656999","name":"معاذ علي لاحق","note":"يحتاج موعد تركيب نص ساعة/ ارسلت له واتس ","next_appointment":"تم الحجز بتاريخ 14/1","procedure":"","lab":"fancy","extra":"Arrived"},{"patient_id":"18687","phone":"0500603608","name":"اروى أحمد الشبانه","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42269","phone":"0595999363","name":"فهد حمد العماري","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"32150","phone":"0500122313","name":"سند محمد السند","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"41712","phone":"0555633137","name":"هيام عبدالعزيز البواردي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"40434","phone":"0507888824","name":"عبدالرحمن ابراهيم اباعود","note":"تم الحجز بتاريخ 24/12","next_appointment":"تم الحجز بتاريخ 24/1","procedure":"","lab":"fancy","extra":"Arrived"},{"patient_id":"13937","phone":"0556333252","name":"حنان عبد العزيز العريفي","note":"بعد شهر و نص ","next_appointment":"تم الحجز بتاريخ 21/3","procedure":"","lab":"","extra":""},{"patient_id":"38953","phone":"0550956652","name":"بشرى محرز ال طالع","note":"ما حضرت ارسلت لها واتس","next_appointment":"","procedure":"","lab":"fancy","extra":"Arrived"},{"patient_id":"42681","phone":"0551656878","name":"عبدالرحمن صالح الشبرمي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42700","phone":"0504149643","name":"عبدالله عصام ادريس","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42377","phone":"0561811451","name":"مشاعل محمد عسيري","note":"عندها موعد بتاريخ 13/1 / نص ساعة ","next_appointment":"تم حجز الموعد بتاريخ 13/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"42725","phone":"0559755161","name":"سليمان عبدالله الكربي","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42507","phone":"0533000065","name":"طلال محمد الخنيني","note":"عندها موعد بتاريخ 11/1 / نص ساعة ","next_appointment":"تم الحجز بتاريخ 11/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"23028","phone":"0565877007","name":"في سليمان الاصقه","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"39918","phone":"0544114449","name":"لارا عبدالله المدني","note":"","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26623","phone":"0569733235","name":"الجوهرة  محمد السليمان","note":"عندها موعد بتاريخ 11/1 / نص ساعة ","next_appointment":"تم الحجز بتاريخ 11/1","procedure":"","lab":"Fancy","extra":"Arrived"},{"patient_id":"40899","phone":"0544780897","name":"منى  حسن الحربي","note":"تسليم اسيكس ريتنير / واتس","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"20700","phone":"0566288666","name":"محمد  ابراهيم الحفظي","note":"يحتاج موعد تركيب نص ساعة ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"26694","phone":"0569302353","name":"لمى  عبدالعزيز العفيصان","note":"تسليم اسيكس ريتنير / مسافرة ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"37918","phone":"0503296077","name":"الجوهره عبدالرحمن الفارس ","note":"عندها موعد بتاريخ 11/1 / نص ساعة ","next_appointment":"تم الحجز بتاريخ 11/1","procedure":"","lab":"","extra":""},{"patient_id":"42496","phone":"0541133566","name":"نواف عبداللطيف مهيني","note":"تم الحجز ","next_appointment":"تم الحجز بتاريخ 11/1","procedure":"","lab":"","extra":""},{"patient_id":"42745","phone":"0553946547","name":"نوره  عبدالعزيز السليمان","note":"عندها موعد بتاريخ 13/1 / نص ساعة ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"2328","phone":"0540896637","name":"سمية عبدالله التركي","note":"عندها موعد بتاريخ 24/1 / نص ساعة ","next_appointment":"تم الحجز بتاريخ 24/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"5839","phone":"0503612801","name":"نوره  عبدالله الدخيل","note":"موعدها بتاريخ 18/1 / استلام  فقط","next_appointment":"تم الحجز","procedure":"استلام فقط ","lab":"","extra":""},{"patient_id":"32980","phone":"0561111642","name":"ياسر  ال مفرح العصيمي","note":"موعد ساعة تركيب","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"33952","phone":"0538866395","name":"رزان  علي  الجربوع ","note":"تحتاج موعد تركيب نص ساعة ","next_appointment":"","procedure":"","lab":"","extra":""},{"patient_id":"42851","phone":"0532363953","name":"افنان عبدالعزيز ال محسن","note":"عندها موعد بتاريخ 19/1","next_appointment":"تم الحجز بتاريخ 19/1","procedure":"تركيب ","lab":"","extra":""},{"patient_id":"25433","phone":"0502900959","name":"ريان عبدالعزيز السليم","note":"عنده  موعد بتاريخ 19/1","next_appointment":"تم الحجز بتاريخ 19/1","procedure":"تركيب ","lab":"","extra":""},{"patient_id":"42329","phone":"0541886841","name":"مناهل  عبدالله  المهيدب ","note":"تم الحجز بتاريخ 19/1/ نص ساعة","next_appointment":"تم الحجز بتاريخ 19/1","procedure":"","lab":"","extra":""},{"patient_id":"40172","phone":"0503463910","name":"عبدالعزيز عبدالله حمود","note":"عنده موعد بتاريخ 17/1","next_appointment":"تم الحجز بتاريخ 17/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"42228","phone":"0555229159","name":"محمد مشاري العيسى","note":"تم الحجز بتاريخ 18/1/ نص ساعة","next_appointment":"تم الحجز بتاريخ 18/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"42200","phone":"0531314702","name":"يزيد محمد العيسى","note":"تم الحجز بتاريخ 18/1/ نص ساعة","next_appointment":"تم الحجز بتاريخ 18/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"5535","phone":"0500327730","name":"محمد سليمان التميمي","note":"تم الحجز بتاريخ 21/1","next_appointment":"تم الحجز بتاريخ 21/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"13647","phone":"0555605826","name":"فيصل عبدالمحسن البدراني","note":"عنده موعد بتاريخ 22/1","next_appointment":"تم الحجز بتاريخ 22/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"43366","phone":"0543966394","name":"هاجر عبدالرحمن العمري","note":"عنده موعد بتاريخ 22/1","next_appointment":"تم الحجز بتاريخ 22/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"41748","phone":"0536451955","name":"وجدان خالد العبدالوهاب","note":"عندها موعد 24/1","next_appointment":"تم الحجز بتاريخ 24/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"43410","phone":"0508510194","name":"رهف  محمد  القحطاني","note":"عندها موعد بتاريخ 20/1","next_appointment":"تم الحجز بتاريخ 20/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"21502","phone":"0540000673","name":"خالد  عبدالمحسن الشريهي","note":"تم الحجز بتاريخ 21/1","next_appointment":"تم الحجز بتاريخ 21/1","procedure":"تركيب","lab":"","extra":""},{"patient_id":"13923","phone":"0505472721","name":"مرام سليمان العندز","note":"تحتاج موعد تركيب نص ساعة / ما ترد واتس","next_appointment":"","procedure":"تركيب","lab":"","extra":""},{"patient_id":"43311","phone":"","name":"وليد صابر  القميش ","note":"","next_appointment":"","procedure":"","lab":"","extra":""}];
+
+let patients = [];
+let currentFilter = 'all';
+let currentRole = 'coordinator';
+let editIdx = null;
+let labEditIdx = null;
+let labStatusTemp = null;
+let hasLabTemp = false;
+
+// ===================== SYNC UI =====================
+function setSyncStatus(s) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  if (s==='syncing') { dot.className='sync-dot syncing'; lbl.textContent='جاري الحفظ...'; }
+  else if (s==='ok') { dot.className='sync-dot'; lbl.textContent='متصل'; }
+  else { dot.className='sync-dot error'; lbl.textContent='خطأ في الاتصال'; }
+}
+
+// ===================== GET via script tag (JSONP) =====================
+function fetchPatients() {
+  return new Promise((resolve, reject) => {
+    const cbName = '_cb' + Date.now();
+    const s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); reject('timeout'); }, 20000);
+    const cleanup = () => { clearTimeout(t); delete window[cbName]; s.remove(); };
+    window[cbName] = (d) => { cleanup(); resolve(d); };
+    s.onerror = () => { cleanup(); reject('script error'); };
+    s.src = SCRIPT_URL + '?callback=' + cbName + '&t=' + Date.now();
+    document.head.appendChild(s);
+  });
+}
+
+// ===================== POST via form submit trick =====================
+function postData(payload) {
+  return new Promise((resolve) => {
+    const iframe = document.createElement('iframe');
+    iframe.name = 'post_' + Date.now();
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = SCRIPT_URL;
+    form.target = iframe.name;
+    form.style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'data';
+    input.value = JSON.stringify(payload);
+    form.appendChild(input);
+    document.body.appendChild(form);
+    iframe.onload = () => {
+      setTimeout(() => { iframe.remove(); form.remove(); }, 1000);
+      resolve({ok: true});
+    };
+    form.submit();
+    setTimeout(() => { iframe.remove(); form.remove(); resolve({ok:true}); }, 5000);
+  });
+}
+
+// ===================== INIT =====================
+async function initData() {
+  document.getElementById('loadingScreen').style.display = 'flex';
+  setSyncStatus('syncing');
+  try {
+    const data = await fetchPatients();
+    if (data.patients && data.patients.length > 0) {
+      patients = data.patients.map(p => ({
+        ...p,
+        has_lab: p.has_lab === 'true' || p.has_lab === true,
+        status: p.status || 'none',
+        lab_status: p.lab_status || null
+      }));
+      document.getElementById('loadingMsg').textContent = '✅ تم تحميل ' + patients.length + ' مريض';
+      setSyncStatus('ok');
+    } else {
+      document.getElementById('loadingMsg').textContent = 'أول تشغيل — جاري رفع البيانات...';
+      patients = BASE_PATIENTS.map(p => ({
+        ...p, status:'none', has_lab:false, lab_status:null,
+        lab_desc:'', lab_ready_date:'', lab_note:'', name:p.name.trim()
+      }));
+      await postData({ action:'init', patients });
+      document.getElementById('loadingMsg').textContent = '✅ تم رفع ' + patients.length + ' مريض';
+      setSyncStatus('ok');
+    }
+  } catch(e) {
+    console.error('Init error:', e);
+    patients = BASE_PATIENTS.map(p => ({
+      ...p, status:'none', has_lab:false, lab_status:null,
+      lab_desc:'', lab_ready_date:'', lab_note:'', name:p.name.trim()
+    }));
+    setSyncStatus('error');
+    showToast('⚠️ يعمل بدون إنترنت — التغييرات لن تُحفظ', 'error');
+  }
+  setTimeout(() => {
+    document.getElementById('loadingScreen').style.display = 'none';
+    renderPatients();
+  }, 1000);
+}
+
+// ===================== SAVE =====================
+async function savePatient(p) {
+  setSyncStatus('syncing');
+  try {
+    await postData({ action:'update', patient:p });
+    setSyncStatus('ok');
+  } catch(e) {
+    setSyncStatus('error');
+    showToast('⚠️ فشل الحفظ', 'error');
+  }
+}
+
+// ===================== RENDER =====================
+function renderPatients() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let filtered = patients.filter(p => {
+    if (!p.name) return false;
+    const mQ = !q || p.name.toLowerCase().includes(q) || (p.patient_id||'').includes(q) || (p.phone||'').includes(q);
+    if (!mQ) return false;
+    if (currentFilter==='arrived') return p.status==='arrived';
+    if (currentFilter==='pending') return p.status==='pending';
+    if (currentFilter==='appt') return p.next_appointment&&p.next_appointment.trim();
+    if (currentFilter==='has-lab') return p.has_lab===true;
+    if (currentFilter==='lab-ready') return p.has_lab&&p.lab_status==='ready';
+    if (currentFilter==='lab-notready') return p.has_lab&&p.lab_status!=='ready';
+    return true;
+  });
+
+  const grid = document.getElementById('patientsGrid');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('resultsCount').textContent = `عرض ${filtered.length} من ${patients.length} مريض`;
+  document.getElementById('badge-patients').textContent = patients.length;
+
+  if (!filtered.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map(p => {
+    const idx = patients.indexOf(p);
+    const stClass = p.status==='arrived'?'arrived':p.status==='pending'?'pending':'';
+
+    let labBadge = '';
+    if (p.has_lab) {
+      labBadge = p.lab_status==='ready'
+        ? `<span class="lab-badge ready">🔬 جاهز${p.lab_ready_date?' — '+p.lab_ready_date:''}</span>`
+        : `<span class="lab-badge not-ready">⏳ بانتظار المعمل</span>`;
+    }
+
+    const stBadge = p.status==='arrived'
+      ? '<span class="status-badge arrived">✅ وصل</span>'
+      : p.status==='pending' ? '<span class="status-badge pending">⏳ لم يصل</span>' : '';
+
+    const ph = (p.phone||'').replace(/\D/g,'');
+    const waNum = ph.startsWith('0')?'966'+ph.slice(1):ph.length>=9?'966'+ph:'';
+    const phoneHtml = p.phone
+      ? `<div class="pcard-phone">📱<a class="wa-link" href="https://wa.me/${waNum}" target="_blank" onclick="event.stopPropagation()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          ${p.phone}</a></div>` : '';
+
+    if (currentRole==='lab') {
+      return `<div class="pcard ${p.lab_status==='ready'?'arrived':'pending'}">
+        <div class="pcard-head">
+          <div><div class="pcard-name">${p.name}</div><div style="margin-top:4px">${labBadge}</div></div>
+          <div class="pcard-id">${p.patient_id||'—'}</div>
+        </div>
+        ${phoneHtml}
+        ${p.lab_desc?`<div class="pcard-proc">📋 ${p.lab_desc}</div>`:''}
+        ${p.next_appointment?`<div class="pcard-appt">📅 ${p.next_appointment}</div>`:''}
+        ${p.lab_note?`<div class="pcard-note" style="border-right-color:var(--teal)">${p.lab_note}</div>`:''}
+        <div class="pcard-actions">
+          <button class="btn btn-lab-ready" style="flex:1;${p.lab_status==='ready'?'background:var(--green);color:#fff':''}" onclick="openLabModal(${idx})">
+            ${p.lab_status==='ready'?'✅ جاهزة — تعديل':'🔬 تحديث الحالة'}
+          </button>
+        </div>
+      </div>`;
+    }
+
+    return `<div class="pcard ${stClass}" onclick="openEdit(${idx})">
+      <div class="pcard-head">
+        <div>
+          <div class="pcard-name">${p.name}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${stBadge}${p.has_lab?labBadge:''}</div>
+        </div>
+        <div class="pcard-id">${p.patient_id||'—'}</div>
+      </div>
+      ${phoneHtml}
+      ${p.next_appointment?`<div class="pcard-appt">📅 ${p.next_appointment}</div>`:''}
+      ${p.procedure?`<div class="pcard-proc">🔧 ${p.procedure}</div>`:''}
+      ${p.note?`<div class="pcard-note">${p.note}</div>`:''}
+      <div class="pcard-actions" onclick="event.stopPropagation()">
+        <button class="btn btn-arrived ${p.status==='arrived'?'active':''}" onclick="setStatus(${idx},'arrived')">✅ وصل</button>
+        <button class="btn btn-pending ${p.status==='pending'?'active':''}" onclick="setStatus(${idx},'pending')">⏳ لم يصل</button>
+        <button class="btn btn-edit" onclick="openEdit(${idx})">✏️</button>
+      </div>
+    </div>`;
+  }).join('');
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  document.getElementById('hTotalStat').textContent = patients.length;
+  document.getElementById('hArrivedStat').textContent = patients.filter(p=>p.status==='arrived').length;
+  document.getElementById('hPendingStat').textContent = patients.filter(p=>p.status==='pending').length;
+  document.getElementById('hLabStat').textContent = patients.filter(p=>p.has_lab).length;
+}
+
+// ===================== ROLE & FILTER =====================
+function setRole(role) {
+  currentRole = role;
+  ['coordinator','lab'].forEach(r=>document.getElementById('role-'+r).classList.toggle('active',r===role));
+  setFilter(role==='lab'?'has-lab':'all');
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  ['all','arrived','pending','appt','has-lab','lab-ready','lab-notready'].forEach(x=>document.getElementById('f-'+x)?.classList.remove('active'));
+  document.getElementById('f-'+f)?.classList.add('active');
+  renderPatients();
+}
+
+// ===================== STATUS =====================
+async function setStatus(idx, status) {
+  const p = patients[idx];
+  const ns = p.status===status?'none':status;
+  patients[idx].status = ns;
+  renderPatients();
+  await savePatient({...p, status:ns});
+  showToast(`${p.name} — ${ns==='arrived'?'✅ وصل':ns==='pending'?'⏳ لم يصل':'تم الإلغاء'}`, 'success');
+}
+
+// ===================== EDIT MODAL =====================
+function openEdit(idx) {
+  editIdx = idx;
+  const p = patients[idx];
+  document.getElementById('modalTitle').textContent = 'تعديل: '+p.name;
+  document.getElementById('m-name').value = p.name||'';
+  document.getElementById('m-phone').value = p.phone||'';
+  document.getElementById('m-appt').value = p.next_appointment||'';
+  document.getElementById('m-proc').value = p.procedure||'';
+  document.getElementById('m-note').value = p.note||'';
+  document.getElementById('m-status').value = p.status||'none';
+  document.getElementById('m-lab-desc').value = p.lab_desc||'';
+  hasLabTemp = !!p.has_lab;
+  updateHasLabUI();
+  const info = document.getElementById('m-lab-status-info');
+  if (p.has_lab && p.lab_status) {
+    info.textContent = p.lab_status==='ready'?`✅ جاهزة${p.lab_ready_date?' — '+p.lab_ready_date:''}`:'⏳ غير جاهزة بعد';
+    info.style.display='block';
+    info.style.color = p.lab_status==='ready'?'var(--green)':'var(--orange)';
+  } else { info.style.display='none'; }
+  document.getElementById('editOverlay').classList.add('show');
+}
+
+function setHasLab(val) { hasLabTemp=val; updateHasLabUI(); }
+function updateHasLabUI() {
+  const y=document.getElementById('btn-has-lab-yes');
+  const n=document.getElementById('btn-has-lab-no');
+  const w=document.getElementById('m-lab-desc-wrap');
+  const base='flex:1;padding:9px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border:2px solid ';
+  if (hasLabTemp) {
+    y.style.cssText=base+'var(--teal);background:var(--teal);color:#fff';
+    n.style.cssText=base+'var(--border);background:#fff;color:var(--text2)';
+    w.style.display='block';
+  } else {
+    n.style.cssText=base+'var(--red);background:var(--red);color:#fff';
+    y.style.cssText=base+'var(--border);background:#fff;color:var(--text2)';
+    w.style.display='none';
+  }
+}
+
+function closeEditModal() { document.getElementById('editOverlay').classList.remove('show'); editIdx=null; }
+
+async function saveEdit() {
+  if (editIdx===null) return;
+  const p = patients[editIdx];
+  const prev = p.has_lab;
+  const updated = {
+    ...p,
+    name: document.getElementById('m-name').value.trim(),
+    phone: document.getElementById('m-phone').value.trim(),
+    next_appointment: document.getElementById('m-appt').value.trim(),
+    procedure: document.getElementById('m-proc').value.trim(),
+    note: document.getElementById('m-note').value.trim(),
+    status: document.getElementById('m-status').value,
+    has_lab: hasLabTemp,
+    lab_desc: hasLabTemp?document.getElementById('m-lab-desc').value.trim():'',
+    lab_status: hasLabTemp?(prev?p.lab_status:'not-ready'):null,
+    lab_ready_date: hasLabTemp?p.lab_ready_date:'',
+    lab_note: hasLabTemp?p.lab_note:''
+  };
+  patients[editIdx] = updated;
+  renderPatients(); closeEditModal();
+  await savePatient(updated);
+  showToast('✅ تم حفظ التعديلات', 'success');
+}
+
+// ===================== LAB MODAL =====================
+function openLabModal(idx) {
+  labEditIdx=idx; labStatusTemp=patients[idx].lab_status||null;
+  const p=patients[idx];
+  document.getElementById('labModalTitle').textContent='🔬 '+p.name;
+  document.getElementById('lab-patient-info').innerHTML=
+    `<div style="font-size:13px;color:var(--text2)">رقم الملف: ${p.patient_id||'—'}</div>`+
+    (p.lab_desc?`<div style="margin-top:4px">📋 ${p.lab_desc}</div>`:'')+
+    (p.next_appointment?`<div style="margin-top:4px">📅 ${p.next_appointment}</div>`:'');
+  document.getElementById('lab-note').value=p.lab_note||'';
+  document.getElementById('lab-ready-date').value=p.lab_ready_date||'';
+  selectLabStatus(labStatusTemp);
+  document.getElementById('labOverlay').classList.add('show');
+}
+
+function selectLabStatus(status) {
+  labStatusTemp=status;
+  const r=document.getElementById('lbtn-ready');
+  const nr=document.getElementById('lbtn-not-ready');
+  const dw=document.getElementById('lab-date-wrap');
+  const base='flex:1;padding:10px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border:2px solid ';
+  r.style.cssText=base+(status==='ready'?'var(--green);background:var(--green);color:#fff':'var(--border);background:#fff;color:var(--text)');
+  nr.style.cssText=base+(status==='not-ready'?'var(--orange);background:var(--orange);color:#fff':'var(--border);background:#fff;color:var(--text)');
+  dw.style.display=status==='ready'?'block':'none';
+}
+
+function closeLabModal() { document.getElementById('labOverlay').classList.remove('show'); labEditIdx=null; }
+
+async function saveLabStatus() {
+  if (labEditIdx===null||!labStatusTemp) { showToast('⚠️ اختر حالة المعمل أولاً','error'); return; }
+  const p=patients[labEditIdx];
+  const updated={...p,
+    lab_status:labStatusTemp,
+    lab_note:document.getElementById('lab-note').value.trim(),
+    lab_ready_date:labStatusTemp==='ready'?document.getElementById('lab-ready-date').value:''
+  };
+  patients[labEditIdx]=updated;
+  renderPatients(); closeLabModal();
+  await savePatient(updated);
+  showToast(`🔬 ${p.name} — ${labStatusTemp==='ready'?'✅ جاهزة':'⏳ غير جاهزة'}`, 'success');
+}
+
+// ===================== ADD PATIENT =====================
+async function addPatient() {
+  const name=document.getElementById('add-name').value.trim();
+  if(!name){showToast('⚠️ الاسم مطلوب','error');return;}
+  const np={
+    patient_id: document.getElementById('add-id').value.trim()||`new_${Date.now()}`,
+    phone: document.getElementById('add-phone').value.trim(),
+    name, note: document.getElementById('add-note').value.trim(),
+    next_appointment: document.getElementById('add-appt').value.trim(),
+    procedure: document.getElementById('add-proc').value.trim(),
+    lab:'',extra:'',status:'none',has_lab:false,lab_status:null,
+    lab_desc:'',lab_ready_date:'',lab_note:''
+  };
+  patients.unshift(np);
+  renderPatients();
+  ['add-name','add-id','add-phone','add-appt','add-proc','add-note'].forEach(id=>document.getElementById(id).value='');
+  switchTab('patients');
+  await savePatient(np);
+  showToast('✅ تمت إضافة المريض','success');
+}
+
+// ===================== STATS =====================
+function renderStats() {
+  document.getElementById('s-total').textContent=patients.length;
+  document.getElementById('s-arrived').textContent=patients.filter(p=>p.status==='arrived').length;
+  document.getElementById('s-pending').textContent=patients.filter(p=>p.status==='pending').length;
+  document.getElementById('s-appt').textContent=patients.filter(p=>p.next_appointment&&p.next_appointment.trim()).length;
+  document.getElementById('s-nophone').textContent=patients.filter(p=>!p.phone||!p.phone.trim()).length;
+  document.getElementById('s-lab-total').textContent=patients.filter(p=>p.has_lab).length;
+  document.getElementById('s-lab-ready').textContent=patients.filter(p=>p.has_lab&&p.lab_status==='ready').length;
+  document.getElementById('s-lab-notready').textContent=patients.filter(p=>p.has_lab&&p.lab_status!=='ready').length;
+}
+
+async function resetAttendance() {
+  if(!confirm('إعادة تعيين حالة الحضور لجميع المرضى؟'))return;
+  const toReset = patients.filter(p=>p.status&&p.status!=='none');
+  toReset.forEach(p=>p.status='none');
+  renderPatients();
+  for (const p of toReset) { await savePatient(p); }
+  showToast('✅ تم إعادة تعيين الحضور','success');
+}
+
+// ===================== EXPORT =====================
+function exportCSV() {
+  const h=['رقم الملف','الاسم','الجوال','الموعد','الإجراء','الملاحظات','الحضور','حالة المعمل','تاريخ الجاهزية','ملاحظة المعمل'];
+  const rows=patients.map(p=>[
+    p.patient_id||'',p.name||'',p.phone||'',p.next_appointment||'',p.procedure||'',p.note||'',
+    p.status==='arrived'?'وصل':p.status==='pending'?'لم يصل':'',
+    p.has_lab?(p.lab_status==='ready'?'جاهزة':'بانتظار المعمل'):'',
+    p.lab_ready_date||'',p.lab_note||''
+  ]);
+  const csv='﻿'+[h,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='مرضى_العيادة.csv'; a.click();
+  showToast('📥 تم التصدير','success');
+}
+
+// ===================== TABS =====================
+function switchTab(tab) {
+  ['patients','add','stats'].forEach(t=>{
+    document.getElementById('view-'+t).style.display=t===tab?'block':'none';
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+  });
+  if(tab==='stats') renderStats();
+}
+
+// ===================== TOAST =====================
+let toastTimer;
+function showToast(msg,type='') {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show '+type;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+initData();
+</script>
+</body>
+</html>
